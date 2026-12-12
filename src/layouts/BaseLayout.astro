@@ -1,138 +1,76 @@
 ---
 /*
- * BaseLayout — v2 dark catalogue surface.
- *
- * Chrome composition (per locked policy):
- *   - Header:    LOCAL (~/components/Header.astro) — fully divergent per-app
- *                with class/subject filter toggle for the home filter rail.
- *   - Sidebar:   LOCAL (~/components/Sidebar.astro) — CSS-only drawer shell,
- *                per-app slot content (AppSidebarContent → class/subject nav).
- *   - Footer:    LOCAL (~/components/Footer.astro) — mega-sitemap + LegalFooter.
- *   - BottomBar: LOCAL (~/components/BottomBar.astro) — mobile nav
- *                (Home/Classes/Search/Downloads/Menu).
+ * BaseLayout — Oriz shell (same look as oriz-finance): full width, left
+ * sidebar, round "O" header mark with "Oriz NCERT", clean sans type.
  */
 import '~/styles/global.css'
 import '~/styles/ui-overrides.css'
-import '~/styles/tokens.css'
-import AppSidebarContent from '~/components/AppSidebarContent.astro'
-import BottomBar from '~/components/BottomBar.astro'
-import Footer from '~/components/Footer.astro'
-import Header from '~/components/Header.astro'
-import Sidebar from '~/components/Sidebar.astro'
-import { bottomBarActions } from '~/data/bottombar-actions'
+import AccountButton from '~/components/AccountButton.tsx'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import Sidebar from '@chirag127/oriz-shell/Sidebar.astro'
+import { CLASSES, classLabel } from '~/lib/catalog'
 import { SITE_CONFIG } from '~/lib/siteConfig'
 
 interface Props {
   title?: string
   description?: string
-  canonical?: string
   noindex?: boolean
   jsonLd?: Record<string, unknown> | Record<string, unknown>[]
-  /** Hide the header (account/finish-sign-in or other distraction-free flows). */
+  /** Kept for compatibility with older pages. */
   hideHeader?: boolean
 }
 
 const {
   title = `${SITE_CONFIG.name} — ${SITE_CONFIG.tagline}`,
   description = SITE_CONFIG.description ?? SITE_CONFIG.tagline,
-  canonical = `${SITE_CONFIG.origin}${Astro.url.pathname}`,
   noindex = false,
   jsonLd,
-  hideHeader = false,
 } = Astro.props
+const ld = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []
 
-const beaconToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN
+const nav = [
+  { label: 'Browse', href: '/browse/' },
+  { label: 'Search', href: '/search/' },
+  { label: 'About', href: '/about/' },
+]
+const classes = CLASSES.map((c) => ({ label: classLabel(c), href: `/${c}/` }))
+const side = [{ label: 'Home', href: '/' }, ...nav.slice(0, 2), ...classes]
+const more = [
+  { label: 'Contact', href: '/contact/' },
+  { label: 'Legal', href: '/legal/' },
+  { label: 'NCERT official site', href: 'https://ncert.nic.in/' },
+]
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="generator" content={Astro.generator} />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={`${SITE_CONFIG.name} — oriz`} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@chirag127" />
-
+<Base
+  title={title}
+  description={description}
+  siteName="Oriz NCERT"
+  siteUrl={SITE_CONFIG.origin}
+  jsonLd={ld}
+  noindex={noindex}
+>
+  <Fragment slot="head">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <meta name="theme-color" content="#10201c" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f1917" media="(prefers-color-scheme: dark)" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=Baloo+2:wght@500;600&display=swap"
-    />
-
-    {
-      jsonLd && (
-        <script
-          is:inline
-          type="application/ld+json"
-          set:html={JSON.stringify(Array.isArray(jsonLd) ? jsonLd : [jsonLd])}
-        />
-      )
-    }
-
-    {
-      beaconToken && (
-        <script
-          is:inline
-          defer
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={`{"token": "${beaconToken}"}`}
-        />
-      )
-    }
-  </head>
-  <body>
-    <a href="#main" class="skip-link">Skip to content</a>
-    {hideHeader ? (
-      <main id="main"><slot /></main>
-    ) : (
-      <>
-        <Header />
-        <div class="layout-body">
-          <Sidebar>
-            <AppSidebarContent />
-          </Sidebar>
-          <main id="main" class="layout-main"><slot /></main>
-        </div>
-        <Footer />
-        <BottomBar actions={bottomBarActions} />
-      </>
-    )}
-    <style>
-      .layout-body { display: flex; align-items: flex-start; }
-      .layout-main { flex: 1 1 auto; min-width: 0; min-height: 50vh; }
-      @media (max-width: 767px) {
-        .layout-body { display: block; }
-        /* Clear the fixed 64px bottom bar on every page (main + footer),
-           plus a gap and the iOS home-indicator safe area. */
-        body {
-          padding-bottom: calc(64px + 16px + env(safe-area-inset-bottom, 0px));
-        }
-        html { scroll-padding-bottom: calc(64px + 16px + env(safe-area-inset-bottom, 0px)); }
-        .layout-main { padding-bottom: 0; }
-      }
-    </style>
-    <script is:inline>
-      if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js').catch(() => {})
-        })
-      }
-    </script>
-  </body>
-</html>
+  </Fragment>
+  <Header slot="header" name="Oriz NCERT" homeHref="/" section="NCERT" nav={nav} tools={classes}>
+    <AccountButton slot="actions" client:load />
+  </Header>
+  <Sidebar slot="sidebar" items={side} label="Classes" />
+  <slot />
+  <Footer
+    slot="footer"
+    name="Oriz NCERT"
+    blurb={SITE_CONFIG.description ?? ''}
+    sectionTitle="NCERT"
+    links={nav}
+    toolsTitle="Classes"
+    tools={classes.slice(0, 8)}
+    more={more}
+    credit="NCERT material belongs to NCERT. PDFs are linked, not hosted."
+  />
+</Base>

@@ -1,133 +1,182 @@
-@import 'tailwindcss';
+@import '@chirag127/oriz-design/globals.css';
+@source '../../node_modules/@chirag127/oriz-shell/src';
 
 /*
- * global.css — "Register & Chalk". Base reset + typography + shared page
- * primitives (.spine, .page-head, .prose). Tokens live in tokens.css.
+ * global.css — kit tokens plus legacy variable aliases, so the existing React
+ * islands (Shelf, BookDetail, BookSearch, ChapterAI) use the shared look.
  */
-
-@theme {
-  --font-display: 'Zilla Slab', 'Roboto Slab', Georgia, serif;
-  --font-sans: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  --container-spine: 1160px;
+:root {
+  --paper: var(--background);
+  --paper-2: var(--card);
+  --paper-3: var(--muted);
+  --ink: var(--foreground);
+  --ink-mute: var(--muted-foreground);
+  --mist: var(--muted-foreground);
+  --rule: var(--border);
+  --rule-line: var(--border);
+  --board: var(--card);
+  --board-2: var(--muted);
+  --chalk: var(--foreground);
+  --chalk-dim: var(--muted-foreground);
+  --ochre: var(--primary);
+  --ochre-deep: var(--primary);
+  --sage: var(--primary);
+  --sage-deep: var(--primary);
+  --blue: var(--primary);
+  --blue-deep: var(--primary);
+  --brass: var(--primary);
+  --shelf: var(--primary);
+  --on-card: var(--card-foreground);
+  --on-card-mute: var(--muted-foreground);
+  --on-card-rule: var(--border);
+  --graphite: var(--foreground);
+  --graphite-soft: var(--muted-foreground);
+  --indigo: var(--primary);
+  --rose: #c85a6b;
+  --cinnabar: var(--destructive);
+  --marker: var(--destructive);
+  --sub-maths: #c85a6b;
+  --sub-science: #2f8f77;
+  --sub-lang: #3f77b0;
+  --sub-social: #d99a1e;
+  --sub-early: #8a6bb0;
+  --spine-maths: var(--sub-maths);
+  --spine-science: var(--sub-science);
+  --spine-lang: var(--sub-lang);
+  --spine-social: var(--sub-social);
+  --spine-early: var(--sub-early);
+  --font-display: var(--font-sans);
+  --font-body: var(--font-sans);
+  --font-deva: 'Noto Sans Devanagari', var(--font-sans);
 }
 
-@layer base {
-  html {
-    -webkit-text-size-adjust: 100%;
-    text-rendering: optimizeLegibility;
-    font-feature-settings: 'kern' 1, 'liga' 1;
-    scroll-behavior: smooth;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-  }
-
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: var(--font-body);
-    font-size: 1.0625rem;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-  }
-
-  h1, h2, h3, h4 { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.01em; }
-
-  code, kbd, pre, samp, .mono {
-    font-family: var(--font-mono);
-    font-feature-settings: 'tnum' 1, 'zero' 1;
-  }
-
-  a { color: var(--sage); text-decoration: none; }
-
-  ::selection {
-    background: color-mix(in oklab, var(--ochre) 40%, transparent);
-    color: var(--ink);
-  }
-
-  :focus-visible {
-    outline: 2px solid var(--sage);
-    outline-offset: 3px;
-    border-radius: 2px;
-  }
-
-  :lang(hi), [lang='hi'] { font-family: var(--font-deva); }
+html {
+  font-size: 18px;
+}
+body {
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+:lang(hi),
+[lang='hi'] {
+  font-family: var(--font-deva);
+}
+a {
+  color: inherit;
 }
 
-/* --- Shared layout primitives --- */
+/* Page primitives: full width, no centered column. */
 .spine {
-  max-width: var(--spine-max);
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2.5rem);
+  width: 100%;
 }
 .spine-prose {
-  max-width: var(--prose-max);
-  margin-inline: auto;
-  padding-inline: clamp(1.25rem, 4vw, 2rem);
+  width: 100%;
+  max-width: 52rem;
 }
-.hairline { height: 1px; background: var(--rule-line); border: 0; margin: 0; }
+.hairline {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: 0;
+}
 
-/* Page head — register-row rhythm: a mono eyebrow tab + slab title */
 .page-head {
-  padding-block: clamp(2rem, 6vw, 3.25rem) 1.5rem;
-  border-bottom: 1px solid var(--rule-line);
+  padding-block: 0.5rem 1.25rem;
+  border-bottom: 1px solid var(--border);
 }
 .page-head .eyebrow {
-  margin: 0 0 0.8rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--mist);
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
 }
-.page-head .eyebrow a { color: var(--mist); }
-.page-head .eyebrow a:hover { color: var(--sage); }
+.page-head .eyebrow a {
+  color: var(--muted-foreground);
+}
+.page-head .eyebrow a:hover {
+  text-decoration: underline;
+}
 .page-head h1 {
   margin: 0;
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2rem, 5.2vw, 3.2rem);
-  line-height: 1.06;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  line-height: 1.15;
   letter-spacing: -0.02em;
 }
 .page-head .lede {
-  margin: 1rem 0 0;
-  color: var(--mist);
+  margin: 0.75rem 0 0;
+  color: var(--muted-foreground);
   font-size: 1.1rem;
-  max-width: 58ch;
+  max-width: 60ch;
+}
+.page-head .meta {
+  margin: 0.5rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
 }
 
-/* Prose (about, legal, contact) */
-.prose { padding-block: 2.5rem 4rem; color: var(--ink); line-height: 1.7; font-size: 1.0625rem; }
-.prose .lede { font-size: 1.2rem; color: var(--ink); margin: 0 0 2rem; }
-.prose h2 { font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; margin: 2.5rem 0 1rem; }
-.prose h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; margin: 1.75rem 0 0.6rem; }
-.prose p { margin: 0 0 1.25rem; }
-.prose a { color: var(--sage); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--sage) 45%, transparent); text-underline-offset: 3px; }
-.prose a:hover { text-decoration-color: var(--sage); }
-.prose strong { color: var(--ink); font-weight: 700; }
-.prose ul, .prose ol { padding-left: 1.5rem; margin: 0 0 1.25rem; }
-.prose li { margin-bottom: 0.5rem; }
-.prose code { font-family: var(--font-mono); font-size: 0.875em; padding: 0.1em 0.35em; background: var(--paper-2); border: 1px solid var(--rule-line); }
-.prose blockquote { border-left: 3px solid var(--ochre); padding-left: 1rem; margin-left: 0; color: var(--mist); }
-.prose hr { height: 1px; background: var(--rule-line); border: 0; margin: 2.5rem 0; }
+.prose {
+  padding-block: 1.5rem 3rem;
+  line-height: 1.7;
+}
+.prose .lede {
+  font-size: 1.2rem;
+  margin: 0 0 1.5rem;
+}
+.prose h2 {
+  font-weight: 600;
+  font-size: 1.5rem;
+  margin: 2rem 0 0.75rem;
+}
+.prose h3 {
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 1.5rem 0 0.5rem;
+}
+.prose p {
+  margin: 0 0 1.1rem;
+}
+.prose a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.5rem;
+  margin: 0 0 1.1rem;
+}
+.prose li {
+  margin-bottom: 0.4rem;
+}
+.prose code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.1em 0.35em;
+  background: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 0.3rem;
+}
+.prose blockquote {
+  border-left: 3px solid var(--border);
+  padding-left: 1rem;
+  margin-left: 0;
+  color: var(--muted-foreground);
+}
+.prose hr {
+  height: 1px;
+  background: var(--border);
+  border: 0;
+  margin: 2rem 0;
+}
 
-.sr-only {
-  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
-  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+.mono {
+  font-variant-numeric: tabular-nums;
 }
-.skip-link {
-  position: absolute; left: -9999px; top: 0; z-index: 100;
-  background: var(--sage); color: #fff; padding: 0.5rem 1rem;
-  font-family: var(--font-mono); font-size: 0.8rem;
-}
-.skip-link:focus { left: 0.5rem; top: 0.5rem; }
 
 @media print {
-  body { background: #fff !important; color: #000 !important; }
-  .header, .footer, .ncert-footer, .bottombar, .sidebar, .skip-link, [data-no-print] { display: none !important; }
-  a { color: #000 !important; text-decoration: none !important; }
+  header,
+  footer,
+  nav,
+  [data-no-print] {
+    display: none !important;
+  }
 }

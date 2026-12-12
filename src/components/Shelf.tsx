@@ -189,33 +189,22 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
       <style>{`
         .board { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
         .board-frame {
-          background: linear-gradient(#8a5a2b, #6d451f);
-          padding: 14px 14px 0;
-          border-radius: 8px;
-          box-shadow: 0 18px 40px color-mix(in oklab, var(--ink) 30%, transparent),
-            inset 0 2px 0 rgba(255,255,255,.14), inset 0 -2px 0 rgba(0,0,0,.3);
+          background: var(--card);
+          border: 1px solid var(--border);
+          border-radius: 0.75rem;
+          margin-bottom: 2rem;
         }
         .board-surface {
           position: relative;
           background:
             radial-gradient(120% 90% at 30% 10%, color-mix(in oklab, var(--board-2) 80%, transparent), transparent 60%),
             var(--board);
-          border-radius: 3px;
-          padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1.25rem, 4vw, 2.75rem) clamp(1.75rem, 4vw, 2.5rem);
-          box-shadow: inset 0 0 60px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.04);
+          border-radius: 0.75rem;
+          padding: clamp(1rem, 3vw, 1.5rem);
           overflow: hidden;
         }
         /* faint chalk-smear texture */
-        .board-surface::before {
-          content: ''; position: absolute; inset: 0; pointer-events: none;
-          background:
-            radial-gradient(60% 40% at 78% 22%, color-mix(in oklab, var(--chalk) 7%, transparent), transparent 70%),
-            radial-gradient(50% 40% at 12% 80%, color-mix(in oklab, var(--chalk) 5%, transparent), transparent 70%);
-          opacity: .8;
-        }
-        .board-hook { position: absolute; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: #d9c28b; box-shadow: 0 1px 1px rgba(0,0,0,.4); }
-        .board-hook--l { left: 14px; }
-        .board-hook--r { right: 14px; }
+        .board-hook, .board-tray { display: none; }
 
         .line {
           position: relative; z-index: 1;
