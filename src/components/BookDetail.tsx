@@ -18,6 +18,8 @@
  * Print stylesheet handled in global.css `@media print`. Cover + spec
  * sidebar + chapter list survive; chrome + download button hide.
  */
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Button } from '@chirag127/oriz-shell/ui/button'
 import type { BookMetadata } from '~/lib/types'
 
 const NCERT_BASE = 'https://ncert.nic.in'
@@ -86,18 +88,18 @@ export default function BookDetail({ book }: Props) {
             </div>
           )}
 
-          <a
-            href={mergedBookUrl}
-            {...(hasMerged ? { download: `${book.bookCode}-${safeTitle}.pdf` } : {})}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bd-download mono"
-            data-no-print
-          >
-            {hasMerged
-              ? `[ Download full PDF${sizeLabel ? ` · ${sizeLabel}` : ''} ]`
-              : '[ Open on NCERT ↗ ]'}
-          </a>
+          <Button asChild variant="outline" size="lg" className="bd-download mono" data-no-print>
+            <a
+              href={mergedBookUrl}
+              {...(hasMerged ? { download: `${book.bookCode}-${safeTitle}.pdf` } : {})}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {hasMerged
+                ? `[ Download full PDF${sizeLabel ? ` · ${sizeLabel}` : ''} ]`
+                : '[ Open on NCERT ↗ ]'}
+            </a>
+          </Button>
         </aside>
 
         <section className="bd-main">
@@ -129,7 +131,9 @@ export default function BookDetail({ book }: Props) {
                     <span className="ch-num mono">{String(chapter.number).padStart(2, '0')}</span>
                     <span className="ch-name">{chapter.name}</span>
                     <span className="leader" aria-hidden="true" />
-                    <span className="ch-pdf mono">PDF</span>
+                    <Badge variant="outline" className="ch-pdf">
+                      PDF
+                    </Badge>
                   </a>
                 </li>
               )
@@ -239,23 +243,6 @@ export default function BookDetail({ book }: Props) {
           color: var(--graphite-soft);
           font-feature-settings: 'tnum' 1, 'zero' 1, 'ss20' 1, 'calt' 0;
         }
-        .bd-download {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          padding: 0.625rem 0.75rem;
-          background: var(--card);
-          color: var(--cinnabar);
-          border: 1px solid var(--brass);
-          border-radius: 0;
-          font-family: var(--font-mono);
-          font-size: 12px;
-          letter-spacing: 0.06em;
-          text-transform: uppercase;
-          text-decoration: none;
-          font-feature-settings: 'tnum' 1, 'zero' 1, 'ss20' 1, 'calt' 0;
-        }
-        .bd-download:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
 
         /* ============= Main column ============= */
         .bd-main { min-width: 0; }

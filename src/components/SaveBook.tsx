@@ -5,6 +5,7 @@
  * Clerk user id. Signed-out → a prompt to sign in. No key → renders nothing.
  */
 
+import { Button } from '@chirag127/oriz-shell/ui/button'
 import { SignedIn, SignedOut, SignInButton, useUser } from '@clerk/clerk-react'
 import { useEffect, useState } from 'react'
 import { loadShelf, saveShelf } from '~/lib/firebase'
@@ -37,47 +38,31 @@ function SaveInner({ bookKey }: { bookKey: string }) {
   }
 
   return (
-    <button
+    <Button
       type="button"
-      className={`save-btn ${on ? 'save-btn--on' : ''}`}
+      variant={on ? 'default' : 'outline'}
       onClick={toggle}
       disabled={busy}
       aria-pressed={on}
     >
       {on ? 'On your shelf' : 'Save to my shelf'}
-    </button>
+    </Button>
   )
 }
 
 export default function SaveBook({ bookKey }: { bookKey: string }) {
   return withClerk(
-    <div className="save-wrap">
+    <div className="inline-flex">
       <SignedIn>
         <SaveInner bookKey={bookKey} />
       </SignedIn>
       <SignedOut>
         <SignInButton mode="modal">
-          <button type="button" className="save-btn">
+          <Button type="button" variant="outline">
             Sign in to save this book
-          </button>
+          </Button>
         </SignInButton>
       </SignedOut>
-      <style>{`
-        .save-wrap { display: inline-flex; }
-        .save-btn {
-          appearance: none;
-          background: transparent;
-          border: 1px solid var(--rule-line);
-          color: var(--ink);
-          font-family: var(--font-mono); font-size: .74rem; letter-spacing: .08em;
-          text-transform: uppercase; padding: .7rem 1.25rem; cursor: pointer; border-radius: 0;
-          transition: border-color .12s, color .12s, background .12s;
-        }
-        .save-btn:hover { border-color: var(--blue); color: var(--blue); }
-        .save-btn--on { background: var(--blue); border-color: var(--blue); color: #fff; }
-        .save-btn--on:hover { color: #fff; }
-        .save-btn:disabled { opacity: .6; cursor: default; }
-      `}</style>
     </div>,
   )
 }

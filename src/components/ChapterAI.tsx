@@ -10,6 +10,8 @@
  * Lazy: mounted client:visible so it adds no first-paint JS.
  */
 
+import { Button } from '@chirag127/oriz-shell/ui/button'
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select'
 import { complete } from '@chirag127/oz-ai'
 import { useCallback, useMemo, useRef, useState } from 'react'
 
@@ -72,10 +74,11 @@ export default function ChapterAI({ bookTitle, className, subject, chapters }: P
     <section className="cai" aria-label="AI study aid">
       <p className="cai-eyebrow">AI study aid · optional · no sign-in</p>
       <div className="cai-row">
-        <label className="cai-field">
+        <label className="cai-field" htmlFor="cai-chapter">
           <span className="cai-label">Chapter</span>
-          <select
-            className="cai-select"
+          <NativeSelect
+            id="cai-chapter"
+            className="w-full"
             value={chapter}
             onChange={(e) => {
               setChapter(e.target.value)
@@ -84,19 +87,33 @@ export default function ChapterAI({ bookTitle, className, subject, chapters }: P
             disabled={busy}
           >
             {list.map((c) => (
-              <option key={c} value={c}>
+              <NativeSelectOption key={c} value={c}>
                 {c}
-              </option>
+              </NativeSelectOption>
             ))}
-          </select>
+          </NativeSelect>
         </label>
         <div className="cai-actions">
-          <button type="button" className="cai-btn" onClick={() => run('explain')} disabled={busy}>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="cai-btn"
+            onClick={() => run('explain')}
+            disabled={busy}
+          >
             {busy && mode === 'explain' ? 'thinking…' : 'explain simpler'}
-          </button>
-          <button type="button" className="cai-btn" onClick={() => run('practice')} disabled={busy}>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="cai-btn"
+            onClick={() => run('practice')}
+            disabled={busy}
+          >
             {busy && mode === 'practice' ? 'thinking…' : 'practice questions'}
-          </button>
+          </Button>
         </div>
       </div>
       {(busy || out) && <output className="cai-out">{busy ? 'chalking it out…' : out}</output>}
@@ -133,18 +150,6 @@ export default function ChapterAI({ bookTitle, className, subject, chapters }: P
           text-transform: uppercase;
           color: var(--chalk-dim);
         }
-        .cai-select {
-          appearance: none;
-          background: var(--board-2);
-          color: var(--chalk);
-          border: 1px solid var(--chalk-dim);
-          border-radius: 3px;
-          padding: 0.5rem 0.6rem;
-          font-family: var(--font-body);
-          font-size: 0.9rem;
-          max-width: 100%;
-        }
-        .cai-select:focus-visible { outline: 2px solid var(--ochre); outline-offset: 1px; }
         .cai-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .cai-btn {
           background: transparent;

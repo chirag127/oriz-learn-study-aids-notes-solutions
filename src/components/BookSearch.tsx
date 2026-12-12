@@ -2,6 +2,8 @@
  * BookSearch — search interface, used by /search/. Same data shape as
  * BookGrid but a list-results form rather than the card grid.
  */
+import { Input } from '@chirag127/oriz-shell/ui/input'
+import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import type { BookMetadata } from '~/lib/types'
 
@@ -69,51 +71,54 @@ export default function BookSearch() {
   return (
     <div className="bs-root">
       <div className="bs-input-wrap">
-        <input
+        <Input
           ref={inputRef}
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search by title, subject, chapter, keyword…"
           data-cycle-placeholder
-          className="bs-input"
+          className="h-12 text-base"
         />
       </div>
 
       <div className="bs-filters mono">
-        <select
+        <NativeSelect
+          size="sm"
           value={filters.class}
           onChange={(e) => setFilters((f) => ({ ...f, class: e.target.value }))}
         >
-          <option value="">All classes</option>
+          <NativeSelectOption value="">All classes</NativeSelectOption>
           {classes.map((c) => (
-            <option key={c} value={c}>
+            <NativeSelectOption key={c} value={c}>
               {c.replace('class-', 'Class ')}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
-        <select
+        </NativeSelect>
+        <NativeSelect
+          size="sm"
           value={filters.subject}
           onChange={(e) => setFilters((f) => ({ ...f, subject: e.target.value }))}
         >
-          <option value="">All subjects</option>
+          <NativeSelectOption value="">All subjects</NativeSelectOption>
           {subjects.map((s) => (
-            <option key={s} value={s}>
+            <NativeSelectOption key={s} value={s}>
               {s.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase())}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
-        <select
+        </NativeSelect>
+        <NativeSelect
+          size="sm"
           value={filters.language}
           onChange={(e) => setFilters((f) => ({ ...f, language: e.target.value }))}
         >
-          <option value="">All media</option>
+          <NativeSelectOption value="">All media</NativeSelectOption>
           {languages.map((l) => (
-            <option key={l} value={l}>
+            <NativeSelectOption key={l} value={l}>
               {l.charAt(0).toUpperCase() + l.slice(1)}
-            </option>
+            </NativeSelectOption>
           ))}
-        </select>
+        </NativeSelect>
       </div>
 
       <p className="bs-meta mono">
@@ -140,42 +145,12 @@ export default function BookSearch() {
       <style>{`
         .bs-root { padding-block: 1.5rem 4rem; }
 
-        .bs-input-wrap { margin-bottom: 1rem; }
-        .bs-input {
-          width: 100%;
-          height: 52px;
-          padding-inline: 1rem;
-          background: var(--paper-2);
-          color: var(--ink);
-          border: 1px solid var(--rule-line);
-          border-bottom: 2px solid var(--blue);
-          border-radius: 0;
-          font-family: var(--font-body);
-          font-size: 1.05rem;
-        }
-        .bs-input::placeholder { color: var(--mist); }
-        .bs-input:focus { outline: none; border-bottom-color: var(--marker); }
-
         .bs-filters {
           display: flex;
           flex-wrap: wrap;
           gap: 0.5rem;
           margin-bottom: 1rem;
         }
-        .bs-filters select {
-          height: 34px;
-          padding-inline: 0.625rem;
-          background: var(--paper);
-          color: var(--ink);
-          border: 1px solid var(--rule-line);
-          border-radius: 0;
-          font-family: var(--font-mono);
-          font-size: 0.72rem;
-          letter-spacing: 0.08em;
-          text-transform: uppercase;
-        }
-        .bs-filters select:hover { border-color: var(--blue); }
-        .bs-filters select:focus { outline: none; border-color: var(--blue); }
 
         .bs-meta {
           margin: 1rem 0;

@@ -9,6 +9,7 @@
  * Data comes from data/books.json (passed as `entries`). Routing contract is
  * unchanged: Open book links to /{class}/{subject}/{lang}/.
  */
+import { Button } from '@chirag127/oriz-shell/ui/button'
 import { useEffect, useMemo, useState } from 'react'
 
 type Lang = 'en' | 'hi'
@@ -99,7 +100,8 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
             <legend className="line-key">Class</legend>
             <div className="chalks">
               {classes.map((c) => (
-                <button
+                <Button
+                  variant="ghost"
                   key={c}
                   type="button"
                   className={`chalk ${cls === c ? 'chalk--on' : ''}`}
@@ -107,7 +109,7 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
                   onClick={() => pickClass(c)}
                 >
                   {c === 'pre-primary' ? 'Pre-K' : c}
-                </button>
+                </Button>
               ))}
             </div>
           </fieldset>
@@ -122,7 +124,8 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
               {!cls && <span className="line-hint">— pick a class first</span>}
               {cls &&
                 subjects.map((s) => (
-                  <button
+                  <Button
+                    variant="ghost"
                     key={s}
                     type="button"
                     className={`chalk ${subject === s ? 'chalk--on' : ''}`}
@@ -131,7 +134,7 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
                     onClick={() => pickSubject(s)}
                   >
                     {subjectLabel[s] ?? s}
-                  </button>
+                  </Button>
                 ))}
             </div>
           </fieldset>
@@ -146,7 +149,8 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
               {!subject && <span className="line-hint">— then a subject</span>}
               {subject &&
                 langs.map((l) => (
-                  <button
+                  <Button
+                    variant="ghost"
                     key={l}
                     type="button"
                     className={`chalk ${lang === l ? 'chalk--on' : ''}`}
@@ -155,7 +159,7 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
                     lang={l}
                   >
                     {l === 'hi' ? 'हिंदी' : 'English'}
-                  </button>
+                  </Button>
                 ))}
             </div>
           </fieldset>
@@ -165,9 +169,9 @@ export default function Board({ entries, classes, classLabel, subjectLabel }: Pr
             {chosen ? (
               <>
                 <p className="result-title">{chosen.title}</p>
-                <a className="result-open" href={target ?? '#'}>
-                  Open this book →
-                </a>
+                <Button asChild className="result-open">
+                  <a href={target ?? '#'}>Open this book →</a>
+                </Button>
               </>
             ) : (
               <p className="result-blank">

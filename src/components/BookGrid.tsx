@@ -16,6 +16,9 @@
  * Sort: alphabetical within (Class, Subject). Pagination is a numbered
  * strip at the bottom — current page in cinnabar, others in Card Bone.
  */
+import { Badge } from '@chirag127/oriz-shell/ui/badge'
+import { Button } from '@chirag127/oriz-shell/ui/button'
+import { Input } from '@chirag127/oriz-shell/ui/input'
 import { useEffect, useMemo, useState } from 'react'
 import type { BookMetadata } from '~/lib/types'
 
@@ -148,37 +151,42 @@ export default function BookGrid() {
           <label htmlFor="rail-q" className="sr-only">
             Search
           </label>
-          <input
+          <Input
             id="rail-q"
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search by class, subject, or chapter…"
             data-cycle-placeholder
-            className="rail-search-input"
           />
         </div>
 
         <h2 className="rail-h mono">Class</h2>
         <ul className="rail-list">
           <li>
-            <button
+            <Button
               type="button"
+              variant={filterClass === 'all' ? 'secondary' : 'ghost'}
+              size="sm"
+              className="w-full justify-start"
               data-active={filterClass === 'all' || undefined}
               onClick={() => setFilterClass('all')}
             >
               All classes
-            </button>
+            </Button>
           </li>
           {classes.map((c) => (
             <li key={c}>
-              <button
+              <Button
                 type="button"
+                variant={filterClass === c ? 'secondary' : 'ghost'}
+                size="sm"
+                className="w-full justify-start"
                 data-active={filterClass === c || undefined}
                 onClick={() => setFilterClass(c)}
               >
                 Class {classNumber(c) || c}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -195,14 +203,17 @@ export default function BookGrid() {
             ] as const
           ).map(([id, label, swatch]) => (
             <li key={id}>
-              <button
+              <Button
                 type="button"
+                variant={filterSubject === id ? 'secondary' : 'ghost'}
+                size="sm"
+                className="w-full justify-start"
                 data-active={filterSubject === id || undefined}
                 onClick={() => setFilterSubject(id as SubjectColor | 'all')}
               >
                 {swatch && <span className="swatch" data-color={swatch} aria-hidden="true" />}
                 {label}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -210,23 +221,29 @@ export default function BookGrid() {
         <h2 className="rail-h mono">Medium</h2>
         <ul className="rail-list rail-list-row">
           <li>
-            <button
+            <Button
               type="button"
+              variant={filterLanguage === 'all' ? 'secondary' : 'ghost'}
+              size="sm"
+              className="w-full justify-start"
               data-active={filterLanguage === 'all' || undefined}
               onClick={() => setFilterLanguage('all')}
             >
               All
-            </button>
+            </Button>
           </li>
           {languages.map((l) => (
             <li key={l}>
-              <button
+              <Button
                 type="button"
+                variant={filterLanguage === l ? 'secondary' : 'ghost'}
+                size="sm"
+                className="w-full justify-start"
                 data-active={filterLanguage === l || undefined}
                 onClick={() => setFilterLanguage(l)}
               >
                 {l.charAt(0).toUpperCase() + l.slice(1)}
-              </button>
+              </Button>
             </li>
           ))}
         </ul>
@@ -265,7 +282,9 @@ export default function BookGrid() {
                     </span>
                   </span>
                   <span className="card-body">
-                    <span className="card-subject mono">{band.label.toUpperCase()}</span>
+                    <Badge variant="outline" className="card-subject">
+                      {band.label}
+                    </Badge>
                     <h3 className="card-title">{book.title}</h3>
                     {book.subtitle && <span className="card-sub">{book.subtitle}</span>}
                   </span>
@@ -291,7 +310,9 @@ export default function BookGrid() {
         {pageCount > 1 && (
           <nav className="cat-pages mono" aria-label="Pagination">
             {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
-              <button
+              <Button
+                variant={p === page ? 'default' : 'outline'}
+                size="sm"
                 key={p}
                 type="button"
                 onClick={() => {
@@ -301,7 +322,7 @@ export default function BookGrid() {
                 data-current={p === page || undefined}
               >
                 {String(p).padStart(2, '0')}
-              </button>
+              </Button>
             ))}
           </nav>
         )}
@@ -335,19 +356,6 @@ export default function BookGrid() {
         .rail-search {
           margin-bottom: 1.5rem;
         }
-        .rail-search-input {
-          width: 100%;
-          height: 36px;
-          padding-inline: 0.75rem;
-          background: var(--card);
-          color: var(--graphite);
-          border: 1px solid var(--brass);
-          border-radius: 0;
-          font-family: var(--font-sans);
-          font-size: 13px;
-        }
-        .rail-search-input::placeholder { color: var(--graphite-soft); }
-        .rail-search-input:focus { outline: none; border-color: var(--cinnabar); }
 
         .rail-h {
           font-family: var(--font-mono);
@@ -370,36 +378,6 @@ export default function BookGrid() {
           flex-direction: row;
           flex-wrap: wrap;
           gap: 0.375rem;
-        }
-        .rail-list button {
-          display: inline-flex;
-          align-items: center;
-          gap: 0.5rem;
-          width: 100%;
-          padding: 0.25rem 0;
-          background: transparent;
-          border: 0;
-          color: var(--ink);
-          font-family: inherit;
-          font-size: 13px;
-          text-align: left;
-          cursor: pointer;
-          line-height: 1.4;
-        }
-        .rail-list-row button {
-          width: auto;
-          padding: 0.25rem 0.5rem;
-          border: 1px solid var(--rule);
-        }
-        .rail-list button:hover { color: var(--cinnabar); }
-        .rail-list button[data-active] {
-          color: var(--cinnabar);
-          box-shadow: inset 0 -1px 0 var(--cinnabar);
-        }
-        .rail-list-row button[data-active] {
-          color: var(--cinnabar);
-          border-color: var(--cinnabar);
-          box-shadow: none;
         }
         .swatch {
           display: inline-block;
@@ -558,22 +536,6 @@ export default function BookGrid() {
           margin-top: 2rem;
           padding-top: 1.5rem;
           border-top: 1px solid var(--rule);
-        }
-        .cat-pages button {
-          background: transparent;
-          border: 0;
-          padding: 0.25rem 0.5rem;
-          color: var(--ink);
-          font-family: var(--font-mono);
-          font-size: 12px;
-          letter-spacing: 0.08em;
-          cursor: pointer;
-          font-feature-settings: 'tnum' 1, 'zero' 1, 'ss20' 1, 'calt' 0;
-        }
-        .cat-pages button:hover { color: var(--cinnabar); }
-        .cat-pages button[data-current] {
-          color: var(--cinnabar);
-          box-shadow: inset 0 -1px 0 var(--cinnabar);
         }
       `}</style>
     </div>
