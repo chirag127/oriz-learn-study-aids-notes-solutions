@@ -6,6 +6,7 @@ package-lock.json
 # Playwright
 playwright-report/
 test-results/
+.playwright-cli/
 .wrangler
 .env
 .env.local
