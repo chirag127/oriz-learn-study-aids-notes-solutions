@@ -12,7 +12,7 @@
 
 import { Button } from '@chirag127/oriz-shell/ui/button'
 import { NativeSelect, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select'
-import { complete } from '@chirag127/oz-ai'
+import { createAiClient } from '@chirag127/oz-ai'
 import { useCallback, useMemo, useRef, useState } from 'react'
 
 interface Props {
@@ -53,11 +53,16 @@ export default function ChapterAI({ bookTitle, className, subject, chapters }: P
       setBusy(true)
       setOut('')
       try {
-        const res = await complete(prompt(m, bookTitle, className, subject, chapter), {
-          system: SYSTEM,
-          signal: ctrl.signal,
-          temperature: 0.5,
-        })
+        const ai = createAiClient()
+        const res = await ai
+          .chat({
+            messages: [
+              { role: 'system', content: SYSTEM },
+              { role: 'user', content: prompt(m, bookTitle, className, subject, chapter) },
+            ],
+            signal: ctrl.signal,
+          })
+          .text
         if (!ctrl.signal.aborted) setOut(res.trim())
       } catch {
         setDead(true)
