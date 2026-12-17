@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: oriz-ncert knowledge
 description: Durable facts about the oriz-ncert NCERT textbook directory site.
-license: MIT
+license: "AGPL-3.0-or-later"
 ---
 
 # oriz-ncert knowledge

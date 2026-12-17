@@ -5,7 +5,7 @@ by class, subject and language. PDF links point straight at `ncert.nic.in`;
 nothing is re-hosted.
 
 - Live site: <https://ncert.oriz.in>
-- Repo: <https://github.com/chirag127/oriz-ncert> (public, MIT)
+- Repo: <https://github.com/chirag127/oriz-ncert> (public, AGPL-3.0-or-later)
 - Knowledge: [`okf/index.md`](okf/index.md). Read it before larger changes.
 
 ## Stack

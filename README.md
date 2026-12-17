@@ -2,7 +2,7 @@
 
 > Free NCERT textbook directory — browse, search, and download every NCERT book by class, subject, and language.
 
-[![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![GitHub stars](https://img.shields.io/github/stars/chirag127/oriz-ncert?style=social)](https://github.com/chirag127/oriz-ncert/stargazers)
 [![Last commit](https://img.shields.io/github/last-commit/chirag127/oriz-ncert)](https://github.com/chirag127/oriz-ncert/commits)
 [![Astro](https://img.shields.io/badge/built%20with-Astro-BC52EE.svg?logo=astro&logoColor=white)](https://astro.build)
@@ -127,7 +127,7 @@ Issues and PRs welcome. Conventional commits, `main` only. Run `pnpm lint && pnp
 
 ## License
 
-MIT © Chirag Singhal — see [LICENSE](LICENSE).
+AGPL-3.0-or-later © Chirag Singhal — see [LICENSE](LICENSE).
 
 ## Author
 
